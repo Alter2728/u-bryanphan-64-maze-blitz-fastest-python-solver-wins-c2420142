@@ -221,6 +221,9 @@ def _junction_dijkstra(open_bits, unseen, frontier, e, w, n, dist):
 
 
 def solve(data):
+    pack = _pack
+    cell_bfs = _cell_bfs
+    junction_dijkstra = _junction_dijkstra
     if not data:
         return b""
     if data.find(b"\r", 0, 200) >= 0:
@@ -246,7 +249,7 @@ def solve(data):
         pos += n
         s = chunk.find(b"S")
         e = chunk.find(b"E")
-        open_bits = _pack(chunk)
+        open_bits = pack(chunk)
         frontier = 1 << s
         ebit = 1 << e
         unseen = open_bits ^ frontier
@@ -297,11 +300,11 @@ def solve(data):
                 cells = frontier.bit_count()
                 if cells <= 8:
                     if cells <= 2:
-                        ans = _junction_dijkstra(
+                        ans = junction_dijkstra(
                             open_bits, unseen, frontier, e, w, len(chunk), dist
                         )
                     else:
-                        ans = _cell_bfs(unseen, frontier, e, w, len(chunk), dist)
+                        ans = cell_bfs(unseen, frontier, e, w, len(chunk), dist)
                     break
         append(str(ans))
     return ("\n".join(out) + "\n").encode()
